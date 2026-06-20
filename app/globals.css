@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+/* ============================================
+   LUXURY PORTFOLIO DESIGN SYSTEM
+   Inspired by: Aman Resorts, Taj Hotels, Editorial Design
+   ============================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+/* Custom Properties */
+:root {
+  --bg-primary: #0B1612;
+  --bg-secondary: #102019;
+  --bg-tertiary: #13241C;
+  
+  --gold-primary: #C8A96B;
+  --gold-light: #D8BF87;
+  --gold-lighter: #E5D2A2;
+  
+  --cream: #F8F3EB;
+  --cream-muted: rgba(248, 243, 235, 0.7);
+  
+  --peacock: #0F4C5C;
+  --peacock-light: #1B6B73;
+  
+  --lotus-pink: #EFD4D4;
+  
+  --glass-bg: rgba(16, 32, 25, 0.6);
+  --glass-border: rgba(200, 169, 107, 0.15);
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Luxury Glass Card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+}
+
+.glass-card-hover {
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(200, 169, 107, 0.35);
+  box-shadow: 
+    0 20px 60px -15px rgba(0, 0, 0, 0.5),
+    0 0 40px -10px rgba(200, 169, 107, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Gold Text Gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 50%, var(--gold-lighter) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gold Border */
+.border-gold {
+  border-color: var(--gold-primary);
+}
+
+.border-gold-subtle {
+  border-color: rgba(200, 169, 107, 0.2);
+}
+
+/* Section Divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(200, 169, 107, 0.3) 20%, 
+    rgba(200, 169, 107, 0.5) 50%, 
+    rgba(200, 169, 107, 0.3) 80%, 
+    transparent 100%
+  );
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  33% { transform: translateY(-15px) translateX(10px); }
+  66% { transform: translateY(-8px) translateX(-5px); }
+}
+
+@keyframes ripple {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-ripple {
+  animation: ripple 3s ease-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+.animate-glow {
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+/* Lotus Petal */
+.lotus-petal {
+  position: absolute;
+  width: 20px;
+  height: 30px;
+  background: linear-gradient(135deg, var(--lotus-pink) 0%, rgba(239, 212, 212, 0.3) 100%);
+  border-radius: 50% 50% 50% 0;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Water Ripple Effect */
+.water-ripple {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 169, 107, 0.2);
+  animation: ripple 4s ease-out infinite;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 169, 107, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 169, 107, 0.5);
+}
+
+/* Button Styles */
+.btn-luxury {
+  position: relative;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+  color: var(--bg-primary);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border-radius: 100px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-luxury::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-lighter) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.btn-luxury:hover::before {
+  opacity: 1;
+}
+
+.btn-luxury:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px -10px rgba(200, 169, 107, 0.4);
+}
+
+.btn-luxury span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-outline {
+  padding: 16px 40px;
+  border: 1px solid rgba(200, 169, 107, 0.4);
+  color: var(--gold-light);
+  border-radius: 100px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold-primary);
+  background: rgba(200, 169, 107, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Project Card */
+.project-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(11, 22, 18, 0.8) 100%);
+  z-index: 1;
+}
+
+.project-card:hover {
+  border-color: rgba(200, 169, 107, 0.4);
+  transform: translateY(-8px);
+  box-shadow: 
+    0 40px 80px -20px rgba(0, 0, 0, 0.6),
+    0 0 60px -15px rgba(200, 169, 107, 0.15);
+}
+
+/* Parallax Container */
+.parallax-container {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Nature Background Elements */
+.bg-mist {
+  background: radial-gradient(ellipse at center, rgba(200, 169, 107, 0.05) 0%, transparent 70%);
+}
+
+/* Skill Card */
+.skill-card {
+  background: linear-gradient(135deg, rgba(16, 32, 25, 0.8) 0%, rgba(19, 36, 28, 0.6) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(200, 169, 107, 0.1);
+  border-radius: 20px;
+  padding: 32px;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-card:hover {
+  border-color: rgba(200, 169, 107, 0.3);
+  background: linear-gradient(135deg, rgba(16, 32, 25, 0.9) 0%, rgba(19, 36, 28, 0.7) 100%);
+}
+
+/* Timeline */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(200, 169, 107, 0.3) 20%, 
+    rgba(200, 169, 107, 0.3) 80%, 
+    transparent 100%
+  );
+}
+
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--gold-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(200, 169, 107, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 20px;
+  }
+}
